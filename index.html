@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otaku X · Design gallery</title>
+<style>
+*{box-sizing:border-box}
+body{background:#100f13;color:#f9f5f7;margin:0;font:15px system-ui,sans-serif}
+header,footer,nav,main{width:min(95%,1480px);margin:auto}
+header,footer,nav{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:16px 0;flex-wrap:wrap}
+strong{font-size:23px;letter-spacing:-1px}em,a{color:#ffbec8}small{color:#bcb5c3;margin-left:12px}
+nav{overflow:auto;padding:4px 0 14px}
+button{font:inherit;font-size:14px;white-space:nowrap;color:inherit;cursor:pointer;padding:9px 14px;border:1px solid #38323b;background:#211e25;border-radius:20px}
+button:hover{border-color:#ffbec8}button[aria-current=true]{background:#ffbec8;color:#180d14}
+main{background:#09090a;border:1px solid #36313a;border-radius:12px;overflow:hidden}
+img{width:100%;height:calc(100dvh - 210px);object-fit:contain;display:block;min-height:260px;cursor:zoom-in}
+a{text-underline-offset:4px}
+@media(max-width:650px){img{height:auto}header,footer{font-size:13px}button{padding:8px 10px}small{display:none}}
+</style>
+<header><strong>Otaku <em>X</em><small> Design gallery</small></strong><a id="source" target="_blank" rel="noopener">View frame in Figma ↗</a></header>
+<nav aria-label="Screens"></nav>
+<main><a id="full" target="_blank" rel="noopener"><img alt=""></a></main>
+<footer><button id="prev">← Previous</button><span aria-live="polite"></span><button id="next">Next →</button></footer>
+<script>
+const frames=[
+ ['home','Home','125-430'],['popular','Popular today','29-382'],
+ ['trending','Trending','47-13'],['categories','Categories','125-151'],
+ ['alternate','Explore','148-37'],['chat','Chat','125-272'],
+ ['login','Login','15-188'],['signup','Sign up','47-50']
+]
+const $=s=>document.querySelector(s)
+let i=0
+function go(n){location.hash=frames[(n+frames.length)%frames.length][0]}
+const tabs=frames.map(([id,title],n)=>{
+ const b=document.createElement('button')
+ b.textContent=title
+ b.onclick=()=>go(n)
+ $('nav').append(b)
+ return b
+})
+function update(){
+ i=Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1)))
+ const [id,title,node]=frames[i]
+ $('img').src=$('#full').href='screens/'+id+'.png'
+ $('img').alt='Otaku X · '+title+' (open full resolution)'
+ $('#source').href='https://www.figma.com/design/VSg0jj2ipn7N8vp6GtMEjY/Untitled?node-id='+node
+ $('span').textContent=(i+1)+' / '+frames.length+' · '+title
+ tabs.forEach((t,n)=>t.setAttribute('aria-current',String(i===n)))
+ tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})
+}
+$('#prev').onclick=()=>go(i-1)
+$('#next').onclick=()=>go(i+1)
+addEventListener('hashchange',update)
+addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft')go(i-1)
+ if(e.key==='ArrowRight')go(i+1)
+})
+update()
+</script>
+</html>
